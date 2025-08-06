@@ -7,15 +7,23 @@ if (!isset($_SESSION['username']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-$id = $_GET['id'] ?? null;
-
-if (!$id) {
+if (!isset($_GET['id'])) {
     echo "ID tidak ditemukan.";
     exit;
 }
 
-$query = $conn->query("SELECT * FROM pilihan_mahasiswa WHERE id = '$id'");
-$data = $query->fetch_assoc();
+$id = intval($_GET['id']);
+
+$query = $conn->prepare("
+    SELECT pm.id, u.username, pm.id_minat, pm.id_bakat
+    FROM pilihan_mahasiswa pm
+    JOIN users u ON pm.id_user = u.id
+    WHERE pm.id = ?
+");
+$query->bind_param("i", $id);
+$query->execute();
+$result = $query->get_result();
+$data = $result->fetch_assoc();
 
 if (!$data) {
     echo "Data tidak ditemukan.";
@@ -25,17 +33,18 @@ if (!$data) {
 $minat = $conn->query("SELECT * FROM minat");
 $bakat = $conn->query("SELECT * FROM bakat");
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $id_minat = $_POST['id_minat'];
-    $id_bakat = $_POST['id_bakat'];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $id_minat_baru = intval($_POST['id_minat']);
+    $id_bakat_baru = intval($_POST['id_bakat']);
 
-    $update = $conn->query("UPDATE pilihan_mahasiswa SET id_minat='$id_minat', id_bakat='$id_bakat' WHERE id='$id'");
+    $update = $conn->prepare("UPDATE pilihan_mahasiswa SET id_minat = ?, id_bakat = ? WHERE id = ?");
+    $update->bind_param("iii", $id_minat_baru, $id_bakat_baru, $id);
 
-    if ($update) {
+    if ($update->execute()) {
         header("Location: index.php");
         exit;
     } else {
-        echo "Gagal mengupdate data.";
+        echo "Gagal menyimpan perubahan.";
     }
 }
 ?>
@@ -43,21 +52,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Pilihan</title>
+    <title>Edit Minat & Bakat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+
 <div class="container mt-5">
     <div class="card p-4 shadow-sm">
-        <h3 class="mb-4">Edit Pilihan Minat & Bakat</h3>
+        <h3 class="mb-4">Edit Minat & Bakat Mahasiswa</h3>
 
-        <form method="POST">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" value="<?= htmlspecialchars($data['username']) ?>" readonly>
+            </div>
+
             <div class="mb-3">
                 <label class="form-label">Minat</label>
-                <select name="id_minat" class="form-control" required>
+                <select name="id_minat" class="form-select" required>
                     <?php while ($m = $minat->fetch_assoc()): ?>
                         <option value="<?= $m['id'] ?>" <?= $m['id'] == $data['id_minat'] ? 'selected' : '' ?>>
-                            <?= $m['nama_minat'] ?>
+                            <?= htmlspecialchars($m['nama_minat']) ?>
                         </option>
                     <?php endwhile; ?>
                 </select>
@@ -65,19 +80,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="mb-3">
                 <label class="form-label">Bakat</label>
-                <select name="id_bakat" class="form-control" required>
+                <select name="id_bakat" class="form-select" required>
                     <?php while ($b = $bakat->fetch_assoc()): ?>
                         <option value="<?= $b['id'] ?>" <?= $b['id'] == $data['id_bakat'] ? 'selected' : '' ?>>
-                            <?= $b['nama_bakat'] ?>
+                            <?= htmlspecialchars($b['nama_bakat']) ?>
                         </option>
                     <?php endwhile; ?>
                 </select>
             </div>
 
-            <button type="submit" class="btn btn-primary">Update</button>
-            <a href="index.php" class="btn btn-secondary">Kembali</a>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            <a href="index.php" class="btn btn-secondary">Batal</a>
         </form>
     </div>
 </div>
+
 </body>
 </html>

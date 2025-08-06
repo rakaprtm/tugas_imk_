@@ -11,7 +11,6 @@ $username = $_SESSION['username'];
 $user = $conn->query("SELECT * FROM users WHERE username='$username'")->fetch_assoc();
 $user_id = $user['id'];
 
-// Ambil data pilihan
 $hasil = $conn->query("SELECT m.nama_minat, b.nama_bakat 
                        FROM pilihan_mahasiswa pm 
                        JOIN minat m ON pm.id_minat = m.id 
@@ -19,7 +18,6 @@ $hasil = $conn->query("SELECT m.nama_minat, b.nama_bakat
                        WHERE pm.id_user = '$user_id'")->fetch_assoc();
 
 if (!$hasil) {
-    // Jika belum ada data (jaga-jaga)
     header("Location: dashboard_mahasiswa.php");
     exit;
 }
@@ -31,6 +29,13 @@ if (!$hasil) {
     <title>Hasil Pilihan Mahasiswa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+<style>
+    body {
+        background: url('asset/front.png') no-repeat center center fixed;
+      background-size: 130%;
+      margin-top: 200px;
+    }
+</style>
 <body class="bg-light">
 <div class="container mt-5">
     <div class="card p-4 shadow-sm">

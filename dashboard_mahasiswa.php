@@ -30,6 +30,17 @@ if (isset($_POST['submit'])) {
     <title>Dashboard Mahasiswa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+<style>
+    body {
+        background: url('asset/LogoUBK.png') no-repeat center center fixed;
+      background-size: 60%;
+    }
+    .card {
+         background: url('asset/best.jpg') no-repeat center center fixed;
+      background-size: 95%;
+      opacity: 97%;
+    }
+</style>
 <body class="bg-light">
 <div class="container mt-5">
     <div class="card p-4 shadow-sm">

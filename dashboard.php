@@ -46,7 +46,7 @@
     <a href="minat/index.php" class="btn btn-success">🎯 Kelola Data Minat</a>
     <a href="bakat/index.php" class="btn btn-warning text-dark">💡 Kelola Data Bakat</a>
     <a href="penelusuran/index.php" class="btn btn-info">🔎 Penelusuran Minat & Bakat</a>
-    <a href="tambah_user.php" class="btn btn-danger">➕ Tambah Akun Mahasiswa</a>
+    <a href="tambah_user.php" class="btn btn-dark">➕ Tambah Akun Mahasiswa</a>
   </div>
 <?php else: ?>
   <a href="penelusuran/index.php" class="btn btn-outline-primary">🔍 Lihat Hasil Penelusuran Saya</a>
@@ -55,7 +55,7 @@
   </div>
 </div>
 <marquee behavior="scroll" direction="light" scrollamount="5" class="bg-danger text-white py-2 mt-9"   style="display: block; width: 95%; margin: 2rem auto 0; font-weight: bold; font-size: 1.2rem;">
-<img src="asset/LogoUBK.png" alt="#" style="width: 40px;"> SELAMAT DATANG DI SISTEM INFORMASI MINAT & BAKAT UNIVERSITAS BUNG KARNO 🎓 TUGAS INTERAKSI MANUSIA & KOMOUTER 🎓 RAKA ANUGERAH PRATAMA 🎓 7201230100 
+<img src="asset/LogoUBK.png" alt="#" style="width: 40px;"> SELAMAT DATANG DI SISTEM INFORMASI MINAT & BAKAT UNIVERSITAS BUNG KARNO 🎓 TUGAS INTERAKSI MANUSIA & KOMPUTER 🎓 RAKA ANUGERAH PRATAMA 🎓 7201230100 
 <img src="asset/LogoUBK.png" alt="#" style="width: 40px;"></marquee>
 
 
